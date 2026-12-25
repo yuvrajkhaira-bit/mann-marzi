@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MANN MARZI — Storefront Logic & Interactive Commerce Engine
+   KYRO STREETWEAR — Storefront Logic & Interactive Commerce Engine
    ========================================================================== */
 
 (() => {
@@ -13,7 +13,7 @@
 
   const FREE_SHIPPING_INR = 5000;
   const SHIPPING_FEE_INR = 290;
-  const PROMO_CODE = 'MARZI10';
+  const PROMO_CODE = 'KYRO10';
 
   const PRODUCTS = [
     {
@@ -42,7 +42,7 @@
       priceINR: 7990,
       spec: '520 GSM · Angular Panels',
       tag: 'Limited',
-      images: ['assets/sovereign-zip.webp', 'assets/logo-mark.webp'],
+      images: ['assets/sovereign-zip.webp', 'assets/atelier-craft.webp'],
       alt: 'Sovereign Facet Zip black hoodie with geometric shoulder seams and gold zipper',
       description:
         'Inspired directly by the geometric planes of our emblem. Cut with sculpted angular shoulder paneling and secured by a heavy-gauge two-way brushed gold zipper that moves smoothly from hem to collar.',
@@ -83,7 +83,7 @@
       images: ['assets/heritage-tee.webp', 'assets/detail-stitch.webp'],
       alt: 'Heritage Line heavyweight black cotton tee with minimal geometric gold threadwork',
       description:
-        'A foundational heavyweight boxy tee elevated with whisper-fine geometric metallic gold seam embroidery across the left shoulder — echoing the origami contour of the Mann Marzi crest.',
+        'A foundational heavyweight boxy tee elevated with whisper-fine geometric metallic gold seam embroidery across the left shoulder — echoing the clean architectural lines of KYRO.',
       details: [
         '300 GSM combed ring-spun heavyweight cotton jersey',
         'Thick 1.1" mock-ribbed collar engineered never to bacon',
@@ -101,7 +101,7 @@
       tag: 'Archive',
       featuredOnly: true,
       images: ['assets/logo-full.webp', 'assets/atelier-craft.webp'],
-      alt: 'Mann Marzi Facet 01 numbered collector edition emblem box',
+      alt: 'KYRO Facet 01 numbered collector edition box',
       description:
         'Our most exclusive inaugural release. Includes the heavyweight Obsidian Heavy Hoodie paired with a custom matte-black collector’s box, spare brushed brass aglets, numbered authenticity card (1/150), and cedar garment care stone.',
       details: [
@@ -140,10 +140,10 @@
   };
 
   const state = {
-    cart: loadJSON('mm_cart_v1', []),
-    wishlist: loadJSON('mm_wish_v1', []),
-    currency: loadJSON('mm_curr_v1', 'INR'),
-    promoApplied: loadJSON('mm_promo_v1', false),
+    cart: loadJSON('kyro_cart_v1', []),
+    wishlist: loadJSON('kyro_wish_v1', []),
+    currency: loadJSON('kyro_curr_v1', 'INR'),
+    promoApplied: loadJSON('kyro_promo_v1', false),
     filter: 'all',
     sort: 'featured',
     sizeUnit: 'cm',
@@ -153,10 +153,10 @@
 
   const saveState = () => {
     try {
-      localStorage.setItem('mm_cart_v1', JSON.stringify(state.cart));
-      localStorage.setItem('mm_wish_v1', JSON.stringify(state.wishlist));
-      localStorage.setItem('mm_curr_v1', JSON.stringify(state.currency));
-      localStorage.setItem('mm_promo_v1', JSON.stringify(state.promoApplied));
+      localStorage.setItem('kyro_cart_v1', JSON.stringify(state.cart));
+      localStorage.setItem('kyro_wish_v1', JSON.stringify(state.wishlist));
+      localStorage.setItem('kyro_curr_v1', JSON.stringify(state.currency));
+      localStorage.setItem('kyro_promo_v1', JSON.stringify(state.promoApplied));
     } catch {
       // Storage unavailable in restricted sandbox; keep state in memory
     }
@@ -533,10 +533,10 @@
       state.promoApplied = true;
       saveState();
       renderCart();
-      showToast('Code MARZI10 applied — 10% off');
+      showToast('Code KYRO10 applied — 10% off');
     } else {
       promoStatus.style.display = 'block';
-      promoStatus.textContent = 'Invalid code. Try MARZI10 for 10% off.';
+      promoStatus.textContent = 'Invalid code. Try KYRO10 for 10% off.';
     }
   });
 
@@ -733,7 +733,7 @@
         </div>
       </div>
       <p style="font-size:0.86rem;color:var(--ink-secondary);margin-top:12px;">
-        All Mann Marzi silhouettes feature a slightly relaxed drop-shoulder drape. Take your usual size for the intended look, or size down for a tailored fit.
+        All KYRO silhouettes feature a slightly relaxed drop-shoulder drape. Take your usual size for the intended look, or size down for a tailored fit.
       </p>
       <table class="size-table tabular">
         <thead>
@@ -836,14 +836,14 @@
     wrap.querySelector('#orderForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const name = wrap.querySelector('#coName').value.trim();
-      const orderNum = `MM-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+      const orderNum = `KY-2026-${Math.floor(1000 + Math.random() * 9000)}`;
       state.cart = [];
       saveState();
       renderCart();
       updateBadges();
       wrap.innerHTML = `
         <div style="text-align:center;padding:24px 8px;display:flex;flex-direction:column;align-items:center;gap:16px;">
-          <img src="assets/logo-mark.webp" alt="Mann Marzi" style="width:68px;height:68px;mix-blend-mode:lighten;">
+          <img src="assets/logo-full.webp" alt="KYRO Streetwear" style="width:170px;height:auto;">
           <span class="eyebrow">Confirmed</span>
           <h2 class="qv-title">Thank You, ${name || 'Guest'}</h2>
           <p style="font-size:0.9rem;color:var(--ink-secondary);max-width:380px;">
@@ -886,7 +886,7 @@
       return;
     }
     msg.style.color = 'var(--gold-bright)';
-    msg.innerHTML = `Welcome to the Inner Circle. Your 10% code: <button type="button" class="copy-code-btn" id="copyCodeBtn">MARZI10</button>`;
+    msg.innerHTML = `Welcome to the Inner Circle. Your 10% code: <button type="button" class="copy-code-btn" id="copyCodeBtn">KYRO10</button>`;
     document.getElementById('newsletterEmail').value = '';
     const copyBtn = document.getElementById('copyCodeBtn');
     copyBtn.addEventListener('click', () => {
@@ -894,7 +894,7 @@
       state.promoApplied = true;
       saveState();
       renderCart();
-      showToast('MARZI10 copied & applied to your bag');
+      showToast('KYRO10 copied & applied to your bag');
       copyBtn.textContent = 'COPIED ✓';
     });
   });
